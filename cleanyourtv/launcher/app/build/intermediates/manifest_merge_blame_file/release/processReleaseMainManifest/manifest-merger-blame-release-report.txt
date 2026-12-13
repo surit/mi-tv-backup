@@ -1,0 +1,519 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.gathin.tvhome"
+4    android:versionCode="9"
+5    android:versionName="3.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-feature
+11-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:5:5-87
+12        android:name="android.software.leanback"
+12-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:5:19-59
+13        android:required="false" />
+13-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:5:60-84
+14    <uses-feature
+14-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:6:5-90
+15        android:name="android.hardware.touchscreen"
+15-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:6:19-62
+16        android:required="false" />
+16-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:6:63-87
+17    <uses-feature
+17-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:7:5-83
+18        android:name="android.hardware.wifi"
+18-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:7:19-55
+19        android:required="false" />
+19-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:7:56-80
+20    <uses-feature
+20-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:8:5-91
+21        android:name="android.hardware.location.gps"
+21-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:8:19-63
+22        android:required="false" />
+22-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:8:64-88
+23
+24    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+24-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:10:5-79
+24-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:10:22-76
+25    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+25-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:11:5-76
+25-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:11:22-73
+26    <!--
+27         Needed since Android 10 to read the Wi-Fi network name for the network pill. Never requested at
+28         runtime: build-and-install grants it with pm grant, so lint's Android 12 "ask for COARSE with
+29         FINE" rule does not apply here.
+30    -->
+31    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+31-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:15:5-16:45
+31-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:15:22-76
+32    <!--
+33         Puts the remote's accessibility helpers back after a force stop of this app took them off the enabled
+34         list (ServiceRepair). Granted with pm grant by build-and-install when a helper is enabled.
+35    -->
+36    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+36-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:19:5-20:47
+36-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:19:22-77
+37    <!--
+38         YaOS (Yandex TV OS): HDMI, AV and the tuner all play in com.yandex.tv.live, whose activities require
+39         this permission (protection level normal, so it is granted at install). Ignored on other TVs.
+40    -->
+41    <uses-permission android:name="yandex.tv.permission.ACCESS_TV_SOURCE" />
+41-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:23:5-77
+41-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:23:22-74
+42
+43    <!--
+44         Android 11+ package visibility: lets the launcher list the TV apps it shows as tiles, and the
+45         apps that declare a module card (docs/specs/card.md).
+46    -->
+47    <queries>
+47-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:27:5-71:15
+48
+49        <!-- The standard settings handlers, so package visibility doesn't hide them and send the pills to a vendor fallback by mistake. -->
+50        <intent>
+50-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:29:9-31:18
+51            <action android:name="android.settings.SETTINGS" />
+51-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:30:13-64
+51-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:30:21-61
+52        </intent>
+53        <intent>
+53-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:32:9-34:18
+54            <action android:name="android.settings.WIFI_SETTINGS" />
+54-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:33:13-69
+54-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:33:21-66
+55        </intent>
+56        <intent>
+56-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:35:9-37:18
+57            <action android:name="android.settings.DISPLAY_SETTINGS" />
+57-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:36:13-72
+57-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:36:21-69
+58        </intent>
+59        <intent>
+59-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:38:9-40:18
+60            <action android:name="android.settings.MANAGE_APPLICATIONS_SETTINGS" />
+60-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:39:13-84
+60-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:39:21-81
+61        </intent>
+62        <!-- The tile menu and the app library offer App info only where this resolves (SystemSettings.appInfo). -->
+63        <intent>
+63-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:42:9-45:18
+64            <action android:name="android.settings.APPLICATION_DETAILS_SETTINGS" />
+64-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:43:13-84
+64-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:43:21-81
+65
+66            <data android:scheme="package" />
+66-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:44:13-46
+66-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:44:19-43
+67        </intent>
+68        <intent>
+68-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:46:9-49:18
+69            <action android:name="android.intent.action.MAIN" />
+69-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+69-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+70
+71            <category android:name="android.intent.category.LAUNCHER" />
+71-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:48:13-73
+71-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:48:23-70
+72        </intent>
+73        <intent>
+73-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:50:9-53:18
+74            <action android:name="android.intent.action.MAIN" />
+74-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+74-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+75
+76            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+76-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:52:13-82
+76-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:52:23-79
+77        </intent>
+78        <intent>
+78-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:54:9-57:18
+79            <action android:name="android.intent.action.MAIN" />
+79-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+79-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+80
+81            <category android:name="com.gathin.tvhome.category.DOCK_CARD" />
+81-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:56:13-77
+81-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:56:23-74
+82        </intent>
+83        <!-- stock_home_redirect: HomeKeyService looks up the stock launcher's HOME activity. -->
+84        <intent>
+84-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:59:9-62:18
+85            <action android:name="android.intent.action.MAIN" />
+85-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+85-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+86
+87            <category android:name="android.intent.category.HOME" />
+87-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:61:13-69
+87-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:61:23-66
+88        </intent>
+89        <!--
+90             China-market MIUI TV firmware: the Settings and Wi-Fi pills fall back to Xiaomi's settings app.
+91             Fire TV: the real settings menu lives in the stock launcher (see settings_fallback_components).
+92        -->
+93        <package android:name="com.xiaomi.mitv.settings" />
+93-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:65:9-60
+93-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:65:18-57
+94        <package android:name="com.tcl.settings" />
+94-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:66:9-52
+94-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:66:18-49
+95        <package android:name="com.amazon.tv.launcher" />
+95-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:67:9-58
+95-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:67:18-55
+96        <!-- Coocaa OS sources for the Inputs menu (coocaa_sources); see CoocaaSources. -->
+97        <provider android:authorities="com.skyworth.tv.provider" />
+97-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:69:9-68
+97-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:69:19-65
+98        <provider android:authorities="com.skyworth.tv.sdk.provider" />
+98-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:69:9-68
+98-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:69:19-65
+99    </queries>
+100
+101    <application
+101-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:73:5-248:19
+102        android:allowBackup="false"
+102-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:78:9-36
+103        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+103-->[androidx.core:core:1.7.0] /home/surit/.gradle/caches/8.9/transforms/3afe7fa58a47c7b182ae0caccac05374/transformed/core-1.7.0/AndroidManifest.xml:24:18-86
+104        android:banner="@drawable/banner"
+104-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:76:9-42
+105        android:extractNativeLibs="false"
+106        android:icon="@mipmap/ic_launcher"
+106-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:75:9-43
+107        android:label="@string/app_name"
+107-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:74:9-41
+108        android:localeConfig="@xml/locales_config"
+108-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:79:9-51
+109        android:theme="@style/Theme.TvHome" >
+109-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:77:9-44
+110        <activity
+110-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:81:9-100:20
+111            android:name="com.gathin.tvhome.MainActivity"
+111-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:82:13-41
+112            android:clearTaskOnLaunch="true"
+112-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:87:13-45
+113            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+113-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:88:13-90
+114            android:excludeFromRecents="true"
+114-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:86:13-46
+115            android:exported="true"
+115-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:83:13-36
+116            android:launchMode="singleTask"
+116-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:84:13-44
+117            android:screenOrientation="landscape"
+117-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:89:13-50
+118            android:stateNotNeeded="true" >
+118-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:85:13-42
+119            <intent-filter>
+119-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:90:13-94:29
+120                <action android:name="android.intent.action.MAIN" />
+120-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+120-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+121
+122                <category android:name="android.intent.category.HOME" />
+122-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:61:13-69
+122-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:61:23-66
+123                <category android:name="android.intent.category.DEFAULT" />
+123-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:17-76
+123-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:27-73
+124            </intent-filter>
+125            <!-- Listed in the TV's own app list, so it can be opened from the stock home screen too. -->
+126            <intent-filter>
+126-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:96:13-99:29
+127                <action android:name="android.intent.action.MAIN" />
+127-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:13-65
+127-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:47:21-62
+128
+129                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+129-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:52:13-82
+129-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:52:23-79
+130            </intent-filter>
+131        </activity>
+132        <activity
+132-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:102:9-106:53
+133            android:name="com.gathin.tvhome.LauncherSettingsActivity"
+133-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:103:13-53
+134            android:excludeFromRecents="true"
+134-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:105:13-46
+135            android:exported="false"
+135-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:104:13-37
+136            android:screenOrientation="landscape" />
+136-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:106:13-50
+137        <!--
+138             The system input switcher (com.android.tv.action.VIEW_INPUTS), which is what the remote's Input
+139             button becomes through the TV's Live TV app or InputKeyService. Disabled here and switched on by
+140             MainActivity only while handle_view_inputs is true (config.xml or a theme), for sets whose stock
+141             launcher was the only handler of the action (Hisense huangshan, Android TV 10): kept off, a TV with
+142             its own input picker never sees a second candidate and a chooser.
+143        -->
+144        <activity
+144-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:112:9-123:20
+145            android:name="com.gathin.tvhome.InputsRequestActivity"
+145-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:113:13-50
+146            android:enabled="false"
+146-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:115:13-36
+147            android:excludeFromRecents="true"
+147-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:116:13-46
+148            android:exported="true"
+148-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:114:13-36
+149            android:noHistory="true"
+149-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:117:13-37
+150            android:theme="@android:style/Theme.NoDisplay" >
+150-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:118:13-59
+151            <intent-filter>
+151-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:119:13-122:29
+152                <action android:name="com.android.tv.action.VIEW_INPUTS" />
+152-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:120:17-76
+152-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:120:25-73
+153
+154                <category android:name="android.intent.category.DEFAULT" />
+154-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:17-76
+154-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:27-73
+155            </intent-filter>
+156        </activity>
+157        <!--
+158             Remote Settings button panel (settings_key_panel); own task so the app behind stays put.
+159             No screenOrientation: a translucent activity may not request one on Android 8.0 (API 26),
+160             which throws IllegalStateException in onCreate (#1122); a TV is landscape anyway.
+161        -->
+162        <activity
+162-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:127:9-134:86
+163            android:name="com.gathin.tvhome.QuickSettingsActivity"
+163-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:128:13-50
+164            android:excludeFromRecents="true"
+164-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:132:13-46
+165            android:exported="false"
+165-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:129:13-37
+166            android:launchMode="singleTop"
+166-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:131:13-43
+167            android:noHistory="true"
+167-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:133:13-37
+168            android:taskAffinity=""
+168-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:130:13-36
+169            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+169-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:134:13-83
+170        <activity
+170-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:135:9-140:62
+171            android:name="com.gathin.tvhome.HomeSettingsActivity"
+171-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:136:13-49
+172            android:excludeFromRecents="true"
+172-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:139:13-46
+173            android:exported="false"
+173-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:137:13-37
+174            android:taskAffinity=""
+174-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:138:13-36
+175            android:theme="@android:style/Theme.NoDisplay" />
+175-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:140:13-59
+176        <!--
+177             Home button for remotes that send KEYCODE_ALL_APPS (Xiaomi). Opt-in: HOME_KEY_SERVICE=1
+178             build-and-install.sh; see HomeKeyService.
+179        -->
+180        <service
+180-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:143:9-155:19
+181            android:name="com.gathin.tvhome.HomeKeyService"
+181-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:144:13-43
+182            android:directBootAware="true"
+182-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:146:13-43
+183            android:exported="true"
+183-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:147:13-36
+184            android:label="@string/home_key_name"
+184-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:145:13-50
+185            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+185-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:148:13-79
+186            <intent-filter>
+186-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:149:13-151:29
+187                <action android:name="android.accessibilityservice.AccessibilityService" />
+187-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:150:17-92
+187-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:150:25-89
+188            </intent-filter>
+189
+190            <meta-data
+190-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:152:13-154:60
+191                android:name="android.accessibilityservice"
+191-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:153:17-60
+192                android:resource="@xml/home_key_service" />
+192-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:154:17-57
+193        </service>
+194
+195        <!--
+196             market://launch?id=<package>: package-name app launches from the Android TV Remote service
+197             (Home Assistant android_tv_remote), normally served by the stock launcher.
+198        -->
+199        <activity
+199-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:159:9-171:20
+200            android:name="com.gathin.tvhome.AppLaunchActivity"
+200-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:160:13-46
+201            android:excludeFromRecents="true"
+201-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:162:13-46
+202            android:exported="true"
+202-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:161:13-36
+203            android:noHistory="true"
+203-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:163:13-37
+204            android:theme="@android:style/Theme.NoDisplay" >
+204-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:164:13-59
+205            <intent-filter>
+205-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:165:13-170:29
+206                <action android:name="android.intent.action.VIEW" />
+206-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:166:17-69
+206-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:166:25-66
+207
+208                <category android:name="android.intent.category.DEFAULT" />
+208-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:17-76
+208-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:27-73
+209                <category android:name="android.intent.category.BROWSABLE" />
+209-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:168:17-78
+209-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:168:27-75
+210
+211                <data
+211-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:44:13-46
+212                    android:host="launch"
+212-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:169:47-68
+213                    android:scheme="market" />
+213-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:44:19-43
+214            </intent-filter>
+215        </activity>
+216
+217        <!-- The same clock, started by Home itself after home_idle_clock_minutes without input. -->
+218        <activity
+218-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:174:9-179:80
+219            android:name="com.gathin.tvhome.ClockActivity"
+219-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:175:13-42
+220            android:excludeFromRecents="true"
+220-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:177:13-46
+221            android:exported="false"
+221-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:176:13-37
+222            android:noHistory="true"
+222-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:178:13-37
+223            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+223-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:179:13-77
+224
+225        <!--
+226             stock_home_redirect at boot: HomeKeyService opens this invisible activity once, so the screen behind
+227             it sends a window event when it closes (HomeKeyService.probeAtBoot).
+228        -->
+229        <activity
+229-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:183:9-189:75
+230            android:name="com.gathin.tvhome.ProbeActivity"
+230-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:184:13-42
+231            android:excludeFromRecents="true"
+231-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:186:13-46
+232            android:exported="false"
+232-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:185:13-37
+233            android:noHistory="true"
+233-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:187:13-37
+234            android:taskAffinity=""
+234-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:188:13-36
+235            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+235-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:189:13-72
+236
+237        <!--
+238             Screensaver: pick it in Settings, or `settings put secure screensaver_components
+239             com.gathin.tvhome/.ClockDream` over adb.
+240        -->
+241        <service
+241-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:193:9-202:19
+242            android:name="com.gathin.tvhome.ClockDream"
+242-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:194:13-39
+243            android:exported="true"
+243-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:196:13-36
+244            android:label="@string/dream_name"
+244-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:195:13-47
+245            android:permission="android.permission.BIND_DREAM_SERVICE" >
+245-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:197:13-71
+246            <intent-filter>
+246-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:198:13-201:29
+247                <action android:name="android.service.dreams.DreamService" />
+247-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:199:17-78
+247-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:199:25-75
+248
+249                <category android:name="android.intent.category.DEFAULT" />
+249-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:17-76
+249-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:93:27-73
+250            </intent-filter>
+251        </service>
+252
+253        <!--
+254             tools/theme.sh writes the theme through this where the shell can't reach Android/data;
+255             see ThemeProvider. WRITE_SECURE_SETTINGS: the adb shell has it, ordinary apps don't.
+256        -->
+257        <provider
+258            android:name="com.gathin.tvhome.ThemeProvider"
+258-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:207:13-42
+259            android:authorities="com.gathin.tvhome.theme"
+259-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:208:13-57
+260            android:exported="true"
+260-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:209:13-36
+261            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
+261-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:210:13-74
+262
+263        <!--
+264         The remote's Input button (KEYCODE_TV or KEYCODE_TV_INPUT) opens the input switcher, and input_key_keycodes and
+265         app_keys (config.xml or a theme) bring back other remote buttons; see InputKeyService.
+266        -->
+267        <!--
+268             Bound again by the system after a force stop, which restarts Home on firmware that kills
+269             third-party apps (TCL tc8000_ay30a2). It reads no notification.
+270             cmd notification allow_listener com.gathin.tvhome/.GuardRevival
+271        -->
+272        <service
+272-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:217:9-226:19
+273            android:name="com.gathin.tvhome.GuardRevival"
+273-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:218:13-41
+274            android:directBootAware="true"
+274-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:219:13-43
+275            android:exported="true"
+275-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:220:13-36
+276            android:label="@string/home_key_name"
+276-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:221:13-50
+277            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+277-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:222:13-87
+278            <intent-filter>
+278-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:223:13-225:29
+279                <action android:name="android.service.notification.NotificationListenerService" />
+279-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:224:17-99
+279-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:224:25-96
+280            </intent-filter>
+281        </service>
+282
+283        <receiver
+283-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:227:9-234:20
+284            android:name="com.gathin.tvhome.GuardConfig"
+284-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:228:13-40
+285            android:exported="true"
+285-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:229:13-36
+286            android:permission="android.permission.WRITE_SECURE_SETTINGS" >
+286-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:230:13-74
+287            <intent-filter>
+287-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:231:13-233:29
+288                <action android:name="com.gathin.tvhome.GUARD" />
+288-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:232:17-66
+288-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:232:25-63
+289            </intent-filter>
+290        </receiver>
+291
+292        <service
+292-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:236:9-247:19
+293            android:name="com.gathin.tvhome.InputKeyService"
+293-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:237:13-44
+294            android:exported="false"
+294-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:238:13-37
+295            android:label="@string/app_name"
+295-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:239:13-45
+296            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+296-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:240:13-79
+297            <intent-filter>
+297-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:149:13-151:29
+298                <action android:name="android.accessibilityservice.AccessibilityService" />
+298-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:150:17-92
+298-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:150:25-89
+299            </intent-filter>
+300
+301            <meta-data
+301-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:152:13-154:60
+302                android:name="android.accessibilityservice"
+302-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:153:17-60
+303                android:resource="@xml/input_key_service" />
+303-->/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/AndroidManifest.xml:154:17-57
+304        </service>
+305    </application>
+306
+307</manifest>
