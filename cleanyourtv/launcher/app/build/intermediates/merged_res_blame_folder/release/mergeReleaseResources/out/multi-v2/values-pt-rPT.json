@@ -1,0 +1,43 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.gathin.tvhome.app-mergeReleaseResources-8:/values-pt-rPT/values-pt-rPT.xml",
+            "map": [
+                {
+                    "source": "/home/surit/tv-backup/cleanyourtv/launcher/app/src/main/res/values-pt-rPT/strings.xml",
+                    "from": {
+                        "startLines": "4,6,7,10,11,5,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "218,320,429,691,812,270,555,617",
+                        "endColumns": "51,108,125,120,53,49,61,73",
+                        "endOffsets": "265,424,550,807,861,315,612,686"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,9,10",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,107,216,342,463,517,668,730",
+                        "endColumns": "51,108,125,120,53,49,61,73",
+                        "endOffsets": "102,211,337,458,512,562,725,799"
+                    }
+                },
+                {
+                    "source": "/home/surit/.gradle/caches/8.9/transforms/3afe7fa58a47c7b182ae0caccac05374/transformed/core-1.7.0/res/values-pt-rPT/values-pt-rPT.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "8",
+                        "startColumns": "4",
+                        "startOffsets": "567",
+                        "endColumns": "100",
+                        "endOffsets": "663"
+                    }
+                }
+            ]
+        }
+    ]
+}
