@@ -1,0 +1,2 @@
+com.google.android.tvrecommendations
+com.google.android.katniss

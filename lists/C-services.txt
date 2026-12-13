@@ -1,0 +1,6 @@
+com.xiaomi.mitv.tvmanager
+com.xiaomi.mitv.handbook
+com.xiaomi.mitv.updateservice
+com.xiaomo.tv.milegal
+com.xiaomi.mitv.smartshare
+com.xiaomi.wfdsinkhelperservice

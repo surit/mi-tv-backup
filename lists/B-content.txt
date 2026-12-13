@@ -1,0 +1,5 @@
+com.xm.webcontent
+com.xiaomi.floatingframe
+com.mitv.tvhome.michannel
+com.mitv.tvhome.mitvplus
+android.autoinstalls.config.xioami.dangal

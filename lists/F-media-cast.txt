@@ -1,0 +1,3 @@
+com.xiaomi.mitv.mediaexplorer
+com.mitv.videoplayer
+com.mitv.milinkservice

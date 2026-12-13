@@ -1,0 +1,10 @@
+com.xiaomi.mimusic2
+com.mitv.gallery
+com.google.android.videos
+com.google.android.play.games
+com.google.android.youtube.tvmusic
+com.android.printspooler
+com.android.dreams.basic
+com.sonyliv
+in.startv.hotstar
+com.dsi.ant.plugins.antplus
